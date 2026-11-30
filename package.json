@@ -1,7 +1,7 @@
 {
   "name": "dsh-refusal-guard",
-  "version": "0.1.0",
-  "description": "让 Agent 读到成人站 / 反爬页时不把整轮跑崩：抓取前拦截 + 拒绝结束原因容错补丁。A guard for agents that die on refused web pages.",
+  "version": "0.2.0",
+  "description": "让 Agent 读到成人站 / 反爬页时不把整轮跑崩：抓取前拦截 + 拒绝结束原因容错 + 发送前净化（refusal-guard）。A guard for agents that die on refused web pages.",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -12,7 +12,8 @@
     ".": "./src/guard.js",
     "./fetch": "./src/fetch.js",
     "./patch": "./src/patch.js",
-    "./server": "./src/server.js"
+    "./server": "./src/server.js",
+    "./sanitize": "./src/sanitize.js"
   },
   "files": [
     "bin",
@@ -28,13 +29,15 @@
     "refusal",
     "web-fetch",
     "deepseek-harness",
-    "dsh"
+    "dsh",
+    "sanitize",
+    "mask"
   ],
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test test/guard.test.mjs",
+    "test": "node --test test/guard.test.mjs test/sanitize.test.mjs",
     "serve": "node bin/cli.js serve",
     "check": "node bin/cli.js check"
   },
