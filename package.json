@@ -1,0 +1,45 @@
+{
+  "name": "dsh-refusal-guard",
+  "version": "0.1.0",
+  "description": "让 Agent 读到成人站 / 反爬页时不把整轮跑崩：抓取前拦截 + 拒绝结束原因容错补丁。A guard for agents that die on refused web pages.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "dsh-guard": "bin/cli.js"
+  },
+  "main": "./src/guard.js",
+  "exports": {
+    ".": "./src/guard.js",
+    "./fetch": "./src/fetch.js",
+    "./patch": "./src/patch.js",
+    "./server": "./src/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "mcp",
+    "agent",
+    "guard",
+    "refusal",
+    "web-fetch",
+    "deepseek-harness",
+    "dsh"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/guard.test.mjs",
+    "serve": "node bin/cli.js serve",
+    "check": "node bin/cli.js check"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.8"
+  }
+}
